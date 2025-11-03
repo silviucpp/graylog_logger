@@ -1,0 +1,24 @@
+{application, graylog_logger, [
+    {description, "OTP logger backend that sends log events to Graylog via GELF UDP input."},
+    {vsn, "1.0.0"},
+    {licenses, ["MIT"]},
+    {links,[{"Github","https://github.com/silviucpp/graylog_logger"}]},
+    {registered, []},
+    {mod, {graylog_logger_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        jiffy
+    ]},
+    {env,[]},
+    {modules, []},
+    {files, [
+        "LICENSE*",
+        "*.MD",
+        "sys.config.example",
+        "rebar.config",
+        "rebar.lock",
+        "src/*.erl",
+        "src/*.src"
+    ]}
+]}.
