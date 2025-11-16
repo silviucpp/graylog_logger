@@ -20,7 +20,12 @@ safe_json_encode(Msg) ->
 to_binary(V) when is_binary(V) ->
     V;
 to_binary(V) when is_list(V) ->
-    iolist_to_binary(V);
+    case catch iolist_to_binary(V) of
+        R when is_binary(R) ->
+            R;
+        _ ->
+            list_to_binary(io_lib:format("~p", [V]))
+    end;
 to_binary(V) when is_atom(V) ->
     atom_to_binary(V, utf8);
 to_binary(V) when is_integer(V) ->
